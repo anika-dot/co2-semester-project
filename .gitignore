@@ -1,0 +1,9 @@
+# HTML-Files
+*.html
+*.htm
+
+# Markdown-Files
+*.md
+
+# PDF-Files
+*.pdf
