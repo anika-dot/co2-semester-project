@@ -9,7 +9,7 @@ This project predicts running injuries from training logs with machine learning,
 | File / folder | Description |
 |---|---|
 | `injury_prediction.ipynb` | Main notebook: data analysis, preparation, feature selection, modelling, evaluation, and nested cross-validation |
-| `environment_verified.yml` | Conda environment with the exact package versions used for the reported results |
+| `environment.yml` | Conda environment with the exact package versions used for the reported results |
 | `data/week_approach_maskedID_timeseries.csv` | Input data, week approach (not included; see [Data](#data)) |
 | `README.md` | This file |
 
@@ -36,7 +36,7 @@ The data is the *week approach* file from the replication data of Lövdal et al.
 ## Setup
 
 ```bash
-conda env create -f environment_verified.yml
+conda env create -f environment.yml
 conda activate co2-injury-prediction
 python -m ipykernel install --user --name co2-injury-prediction
 jupyter lab
