@@ -11,6 +11,7 @@ This project predicts running injuries from training logs with machine learning,
 | `injury_prediction.ipynb` | Main notebook: data analysis, preparation, feature selection, modelling, evaluation, and nested cross-validation |
 | `environment.yml` | Conda environment with the exact package versions used for the reported results |
 | `data/week_approach_maskedID_timeseries.csv` | Input data, week approach (not included; see [Data](#data)) |
+| `presentation.pptx/.pdf` | Project's presentation |
 | `README.md` | This file |
 
 [Back to top](#readme-top)
@@ -50,9 +51,9 @@ In Jupyter, select the kernel **co2-injury-prediction**. If you run the notebook
 
 ## Running
 
-Run all cells from top to bottom (*Kernel → Restart Kernel and Run All Cells*). The full run took about 57 minutes on a 4-core machine:
+Run all cells from top to bottom (*Kernel → Restart Kernel and Run All Cells*). The full run took about 32 minutes on a 4-core machine:
 - sections 1–8: about 11 minutes, mostly the random-forest hyperparameter search;
-- section 9 (nested cross-validation): about 45 minutes.
+- section 9 (nested cross-validation): about 21 minutes.
 
 To get a quicker result, you can stop after section 8. Section 9 also needs `statsmodels`, which is included in the environment file.
 
