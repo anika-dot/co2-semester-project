@@ -2,7 +2,7 @@
 
 # Injury prediction for competitive runners
 
-This project predicts running injuries from training logs with machine learning, and identifies which training indicators are associated with a subsequent injury. It uses 74 Dutch middle- and long-distance runners recorded over seven years. The full analysis is in the Jupyter notebook `injury_prediction_revised.ipynb`.
+This project predicts running injuries from training logs with machine learning, and identifies which training indicators are associated with a subsequent injury. It uses 74 Dutch middle- and long-distance runners recorded over seven years. The full analysis is in the Jupyter notebook `injury_prediction.ipynb`.
 
 ## Contents
 
@@ -37,12 +37,12 @@ The data is the *week approach* file from the replication data of Lövdal et al.
 
 ```bash
 conda env create -f environment_verified.yml
-conda activate co2-injury-prediction-verified
-python -m ipykernel install --user --name co2-injury-prediction-verified
+conda activate co2-injury-prediction
+python -m ipykernel install --user --name co2-injury-prediction
 jupyter lab
 ```
 
-In Jupyter, select the kernel **co2-injury-prediction-verified**. If you run the notebook in another kernel, packages such as `xgboost`, `imbalanced-learn` or `statsmodels` may be missing. Either switch kernels, or install the missing packages into the active kernel from a notebook cell with `%pip install <package>`.
+In Jupyter, select the kernel **co2-injury-prediction**. If you run the notebook in another kernel, packages such as `xgboost`, `imbalanced-learn` or `statsmodels` may be missing. Either switch kernels, or install the missing packages into the active kernel from a notebook cell with `%pip install <package>`.
 
 **Use the pinned versions.** The cross-validation folds depend on the scikit-learn version: `StratifiedGroupKFold(shuffle=True)` assigns folds differently since scikit-learn 1.8. With other versions the numbers will differ from those reported in the notebook.
 
