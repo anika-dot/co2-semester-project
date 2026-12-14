@@ -13,7 +13,8 @@ This project predicts running injuries from training logs with machine learning,
 | `CO2_Project_Injury_Prediction_Margomenos_Heim_no_code.html` | HTML export of the notebook, without code |
 | `environment.yml` | Conda environment with the package versions used for the reported results |
 | `data/week_approach_maskedID_timeseries.csv` | Input data, week approach (see [Data](#data)) |
-| `CO2_Project_Injury_Prediction_Margomenos_Heim_Presentation.pptx` | Project presentation |
+| `CO2_Project_Injury_Prediction_Margomenos_Heim_Presentation.pptx` | Project presentation, PPTX version |
+| `CO2_Project_Injury_Prediction_Margomenos_Heim_Presentation.pdf` | Project presentation, PDF version |
 | `README.md` | This file |
 
 [Back to top](#readme-top)
