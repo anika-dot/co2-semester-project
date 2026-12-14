@@ -2,13 +2,13 @@
 
 # Injury prediction for competitive runners
 
-This project predicts running injuries from training logs with machine learning, and identifies which training indicators are associated with a subsequent injury. It uses 74 Dutch middle- and long-distance runners recorded over seven years. The full analysis is in the Jupyter notebook `CO2_Project_Injury_Predicition_Margomenos_Heim.ipynb`.
+This project predicts running injuries from training logs with machine learning, and identifies which training indicators are associated with a subsequent injury. It uses 74 Dutch middle- and long-distance runners recorded over seven years. The full analysis is in the Jupyter notebook `CO2_Project_Injury_Prediction_Margomenos_Heim.ipynb`.
 
 ## Contents
 
 | File / folder | Description |
 |---|---|
-| `CO2_Project_Injury_Predicition_Margomenos_Heim.ipynb` | Main notebook: data analysis, preparation, feature selection, modelling, evaluation, and nested cross-validation |
+| `CO2_Project_Injury_Prediction_Margomenos_Heim.ipynb` | Main notebook: data analysis, preparation, feature selection, modelling, evaluation, and nested cross-validation |
 | `environment.yml` | Conda environment with the required packages (minimum versions; see [Setup](#setup) for the versions used) |
 | `data/week_approach_maskedID_timeseries.csv` | Input data, week approach (see [Data](#data)) |
 | `presentation.pptx` | Project presentation |
@@ -78,7 +78,7 @@ To get a quicker result, you can stop after section 7. Section 8 also needs `sta
    - ROC-AUC and PR-AUC;
    - decision thresholds chosen to maximise F2 on the validation set;
    - a single test evaluation with athlete-level bootstrap confidence intervals.
-7. **Robustness (section 8):**
+7. **Robustness:**
    - nested grouped cross-validation over all 74 athletes;
    - athlete-level bootstrap CIs and paired model comparisons;
    - a permutation test with labels permuted within athletes;
