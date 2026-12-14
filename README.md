@@ -9,9 +9,11 @@ This project predicts running injuries from training logs with machine learning,
 | File / folder | Description |
 |---|---|
 | `CO2_Project_Injury_Prediction_Margomenos_Heim.ipynb` | Main notebook: data analysis, preparation, feature selection, modelling, evaluation, and nested cross-validation |
-| `environment.yml` | Conda environment with the required packages (minimum versions; see [Setup](#setup) for the versions used) |
+| `CO2_Project_Injury_Prediction_Margomenos_Heim.html` | HTML export of the notebook, with code |
+| `CO2_Project_Injury_Prediction_Margomenos_Heim_no_code.html` | HTML export of the notebook, without code |
+| `environment.yml` | Conda environment with the package versions used for the reported results |
 | `data/week_approach_maskedID_timeseries.csv` | Input data, week approach (see [Data](#data)) |
-| `presentation.pptx` | Project presentation |
+| `CO2_Project_Injury_Prediction_Margomenos_Heim_Presentation.pptx` | Project presentation |
 | `README.md` | This file |
 
 [Back to top](#readme-top)
@@ -45,7 +47,7 @@ jupyter lab
 
 In Jupyter, select the kernel **co2-injury-prediction**. If you run the notebook in another kernel, packages such as `xgboost`, `imbalanced-learn` or `statsmodels` may be missing. Either switch kernels, or install the missing packages into the active kernel from a notebook cell with `%pip install <package>`.
 
-**Package versions.** The reported results were produced with Python 3.15.2, scikit-learn 1.10.0, XGBoost 3.4.2, imbalanced-learn 0.14.2, pandas 3.1.2 and NumPy 2.5.5. `environment.yml` only sets minimum versions, so a new environment may contain newer packages. The cross-validation folds depend on the scikit-learn version: `StratifiedGroupKFold(shuffle=True)` assigns folds differently since scikit-learn 1.8. With other versions the numbers can differ from those reported in the notebook.
+**Package versions.** The reported results were produced with Python 3.15.2, scikit-learn 1.10.0, XGBoost 3.4.2, imbalanced-learn 0.14.2, pandas 3.1.2 and NumPy 2.5.5. `environment.yml` pins these versions. The cross-validation folds depend on the scikit-learn version: `StratifiedGroupKFold(shuffle=True)` assigns folds differently since scikit-learn 1.8. With other versions the numbers can differ from those reported in the notebook.
 
 [Back to top](#readme-top)
 
