@@ -2,16 +2,16 @@
 
 # Injury prediction for competitive runners
 
-This project predicts running injuries from training logs with machine learning, and identifies which training indicators are associated with a subsequent injury. It uses 74 Dutch middle- and long-distance runners recorded over seven years. The full analysis is in the Jupyter notebook `injury_prediction.ipynb`.
+This project predicts running injuries from training logs with machine learning, and identifies which training indicators are associated with a subsequent injury. It uses 74 Dutch middle- and long-distance runners recorded over seven years. The full analysis is in the Jupyter notebook `CO2_Project_Injury_Predicition_Margomenos_Heim.ipynb`.
 
 ## Contents
 
 | File / folder | Description |
 |---|---|
-| `injury_prediction.ipynb` | Main notebook: data analysis, preparation, feature selection, modelling, evaluation, and nested cross-validation |
-| `environment.yml` | Conda environment with the exact package versions used for the reported results |
-| `data/week_approach_maskedID_timeseries.csv` | Input data, week approach (not included; see [Data](#data)) |
-| `presentation.pptx/.pdf` | Project's presentation |
+| `CO2_Project_Injury_Predicition_Margomenos_Heim.ipynb` | Main notebook: data analysis, preparation, feature selection, modelling, evaluation, and nested cross-validation |
+| `environment.yml` | Conda environment with the required packages (minimum versions; see [Setup](#setup) for the versions used) |
+| `data/week_approach_maskedID_timeseries.csv` | Input data, week approach (see [Data](#data)) |
+| `presentation.pptx` | Project presentation |
 | `README.md` | This file |
 
 [Back to top](#readme-top)
@@ -25,7 +25,7 @@ The data is the *week approach* file from the replication data of Lövdal et al.
 - Mirror: Kaggle, https://www.kaggle.com/datasets/shashwatwork/injury-prediction-for-competitive-runners
 - Study: Lövdal S, den Hartigh R, Azzopardi G. Injury prediction in competitive runners with machine learning. *Int J Sports Physiol Perform.* 2021;16(10):1522–1531. https://doi.org/10.1123/ijspp.2020-0518
 
-**Setup:** download `week_approach_maskedID_timeseries.csv` and place it in a `data/` folder next to the notebook. The notebook stops with a clear error message if the file is missing.
+**Setup:** the notebook reads `data/week_approach_maskedID_timeseries.csv`. If the file is missing, download it from one of the sources above and place it in a `data/` folder next to the notebook.
 
 **Notes on the data:**
 - Events were selected with exclusion windows of three weeks around each injury, so the data is not a continuous daily series.
@@ -45,17 +45,17 @@ jupyter lab
 
 In Jupyter, select the kernel **co2-injury-prediction**. If you run the notebook in another kernel, packages such as `xgboost`, `imbalanced-learn` or `statsmodels` may be missing. Either switch kernels, or install the missing packages into the active kernel from a notebook cell with `%pip install <package>`.
 
-**Use the pinned versions.** The cross-validation folds depend on the scikit-learn version: `StratifiedGroupKFold(shuffle=True)` assigns folds differently since scikit-learn 1.8. With other versions the numbers will differ from those reported in the notebook.
+**Package versions.** The reported results were produced with Python 3.15.2, scikit-learn 1.10.0, XGBoost 3.4.2, imbalanced-learn 0.14.2, pandas 3.1.2 and NumPy 2.5.5. `environment.yml` only sets minimum versions, so a new environment may contain newer packages. The cross-validation folds depend on the scikit-learn version: `StratifiedGroupKFold(shuffle=True)` assigns folds differently since scikit-learn 1.8. With other versions the numbers can differ from those reported in the notebook.
 
 [Back to top](#readme-top)
 
 ## Running
 
-Run all cells from top to bottom (*Kernel → Restart Kernel and Run All Cells*). The full run took about 32 minutes on a 4-core machine:
-- sections 1–8: about 11 minutes, mostly the random-forest hyperparameter search;
-- section 9 (nested cross-validation): about 21 minutes.
+Run all cells from top to bottom (*Kernel → Restart Kernel and Run All Cells*). Approximate run times on a laptop:
+- sections 1–7: about 10 minutes, mostly the random-forest hyperparameter search;
+- section 8: about 31 minutes for the nested cross-validation, plus the permutation test and the mixed-effects model.
 
-To get a quicker result, you can stop after section 8. Section 9 also needs `statsmodels`, which is included in the environment file.
+To get a quicker result, you can stop after section 7. Section 8 also needs `statsmodels`, which is included in the environment file.
 
 [Back to top](#readme-top)
 
@@ -78,7 +78,7 @@ To get a quicker result, you can stop after section 8. Section 9 also needs `sta
    - ROC-AUC and PR-AUC;
    - decision thresholds chosen to maximise F2 on the validation set;
    - a single test evaluation with athlete-level bootstrap confidence intervals.
-7. **Robustness (section 9):**
+7. **Robustness (section 8):**
    - nested grouped cross-validation over all 74 athletes;
    - athlete-level bootstrap CIs and paired model comparisons;
    - a permutation test with labels permuted within athletes;
@@ -94,14 +94,14 @@ Results of the nested cross-validation over all 74 athletes, as mean ± SD over 
 |---|---|---|
 | Logistic regression | 0.650 ± 0.031 | 0.030 ± 0.010 |
 | Random forest | 0.666 ± 0.009 | 0.051 ± 0.016 |
-| XGBoost | 0.658 ± 0.029 | 0.037 ± 0.013 |
+| XGBoost | 0.657 ± 0.028 | 0.033 ± 0.007 |
 | Mixed-effects logistic regression | 0.661 ± 0.026 | 0.037 ± 0.015 |
 
 **Findings:**
 - **Weak but real signal.** All models predict injuries in new athletes better than chance. All athlete-level bootstrap intervals exclude chance, and the permutation test gives p = 0.005.
-- **Random forest is best.** It is modestly but significantly better than logistic regression: the paired bootstrap intervals of the differences exclude zero. XGBoost does not differ from logistic regression.
+- **Random forest is best.** It is modestly better than logistic regression: the paired bootstrap intervals of the differences exclude zero. This lead depends on the fold assignment and was not significant in a run with other folds. XGBoost does not differ from logistic regression.
 - **Not an early-warning system.** No model is good enough, because most alarms would be false (precision of a few percent).
-- **Main indicator.** Both logistic regression and random forest rely mainly on exertion above the athlete's usual level.
+- **Main indicator.** Both logistic regression and random forest point to exertion and training load above the athlete's usual level.
 - **Athletes differ strongly.** The between-athlete standard deviation is about 0.6 on the log-odds scale.
 - **Small test set.** The single test set of 8 athletes was too small to distinguish the models. This is why the nested cross-validation was added.
 
@@ -125,8 +125,7 @@ AI assistance was used for evaluation, extended analysis, text revision and form
 
 ## License
 
-Distributed under The Unlicense license.
-For more information see `LICENSE`.
+Distributed under [The Unlicense](https://unlicense.org).
 
 [Back to top](#readme-top)
 
